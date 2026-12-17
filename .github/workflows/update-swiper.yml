@@ -1,0 +1,29 @@
+name: Обновление Swiper
+on:
+  push:
+    branches:
+      - chore/dependencies-2026-12
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: corepack enable
+      - run: yarn up 'swiper@^14.5.0'
+      - run: yarn install --immutable
+      - run: yarn build
+      - run: yarn build:wp
+      - name: Сохранить зависимости
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json yarn.lock
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: обновить Swiper"
+            git push origin HEAD:chore/dependencies-2026-12
+          fi

@@ -1,4 +1,4 @@
-name: Обновление Swiper
+name: Обновление Webpack
 on:
   push:
     branches:
@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: lts/*
       - run: corepack enable
-      - run: yarn up 'swiper@^14.5.0'
+      - run: yarn up 'webpack@^5.113.0'
       - run: yarn install --immutable
       - run: yarn build
       - run: yarn build:wp
@@ -24,6 +24,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json yarn.lock
           if ! git diff --cached --quiet; then
-            git commit -m "chore: обновить Swiper"
+            git commit -m "chore: обновить Webpack"
             git push origin HEAD:chore/dependencies-2026-12
           fi
